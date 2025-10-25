@@ -1,0 +1,56 @@
+[
+  {
+    "firstName": "Emma",
+    "lastName": "Wilson",
+    "email": "emma.wilson@example.com",
+    "dateOfBirth": "1990-05-15",
+    "preferences": {
+      "theme": "dark",
+      "language": "English",
+      "notifications": true,
+      "subscription": true
+    },
+    "address": {
+      "street": "123 Oak Street",
+      "city": "Portland",
+      "state": "Oregon",
+      "zipCode": "97201"
+    }
+  },
+  {
+    "firstName": "Liam",
+    "lastName": "Garcia",
+    "email": "liam.garcia@example.com",
+    "dateOfBirth": "1985-11-22",
+    "preferences": {
+      "theme": "light",
+      "language": "Spanish",
+      "notifications": false,
+      "subscription": false
+    },
+    "address": {
+      "street": "456 Pine Road",
+      "city": "Miami",
+      "state": "Florida",
+      "zipCode": "33101"
+    }
+  },
+  {
+    "firstName": "Sophia",
+    "lastName": "Kim",
+    "email": "sophia.kim@example.com",
+    "dateOfBirth": "1998-03-08",
+    "preferences": {
+      "theme": "system",
+      "language": "Korean",
+      "notifications": true,
+      "subscription": true
+    },
+    "address": {
+      "street": "789 Maple Lane",
+      "city": "Seattle",
+      "state": "Washington",
+      "zipCode": "98101"
+    }
+  }
+]

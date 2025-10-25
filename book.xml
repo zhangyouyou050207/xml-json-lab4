@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogue>
+  <book id="b1">
+    <title>JavaScript: The Good Parts</title>
+    <author>Douglas Crockford</author>
+    <price>29.99</price>
+  </book>
+  <book id="b2">
+    <title>Clean Code: A Handbook of Agile Software Craftsmanship</title>
+    <author>Robert C. Martin</author>
+    <price>39.99</price>
+  </book>
+  <book id="b3">
+    <title>Python Crash Course</title>
+    <author>Eric Matthes</author>
+    <price>34.95</price>
+  </book>
+  <book id="b4">
+    <title>The Great Gatsby</title>
+    <author>F. Scott Fitzgerald</author>
+    <price>15.99</price>
+  </book>
+</catalogue>

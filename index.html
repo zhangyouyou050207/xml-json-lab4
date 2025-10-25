@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Display Lab</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .book, .user {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <h1>XML & JSON Data Display</h1>
+
+    <!-- XML Books Section -->
+    <div class="section">
+        <h2>Book Catalogue (XML Data)</h2>
+        <div id="booksContainer"></div>
+    </div>
+
+    <!-- JSON Users Section -->
+    <div class="section">
+        <h2>User Profiles (JSON Data)</h2>
+        <div id="usersContainer"></div>
+    </div>
+
+    <script>
+        // Fetch and display XML data
+        fetch('book.xml')
+            .then(response => response.text())
+            .then(xmlText => {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                const books = xmlDoc.getElementsByTagName('book');
+                const container = document.getElementById('booksContainer');
+
+                for (let i = 0; i < books.length; i++) {
+                    const book = books[i];
+                    const title = book.getElementsByTagName('title')[0].textContent;
+                    const author = book.getElementsByTagName('author')[0].textContent;
+                    const price = book.getElementsByTagName('price')[0].textContent;
+                    const id = book.getAttribute('id');
+
+                    container.innerHTML += `
+                        <div class="book">
+                            <strong>ID:</strong> ${id}<br>
+                            <strong>Title:</strong> ${title}<br>
+                            <strong>Author:</strong> ${author}<br>
+                            <strong>Price:</strong> $${price}
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => console.error('Error loading XML:', error));
+
+        // Fetch and display JSON data
+        fetch('userProfiles.json')
+            .then(response => response.json())
+            .then(users => {
+                const container = document.getElementById('usersContainer');
+                
+                users.forEach(user => {
+                    container.innerHTML += `
+                        <div class="user">
+                            <strong>Name:</strong> ${user.firstName} ${user.lastName}<br>
+                            <strong>Email:</strong> ${user.email}<br>
+                            <strong>Date of Birth:</strong> ${user.dateOfBirth}<br>
+                            <strong>Address:</strong> ${user.address.street}, ${user.address.city}, ${user.address.state} ${user.address.zipCode}<br>
+                            <strong>Preferences:</strong><br>
+                            - Theme: ${user.preferences.theme}<br>
+                            - Language: ${user.preferences.language}<br>
+                            - Notifications: ${user.preferences.notifications ? 'On' : 'Off'}<br>
+                            - Newsletter Subscribed: ${user.preferences.subscription ? 'Yes' : 'No'}
+                        </div>
+                    `;
+                });
+            })
+            .catch(error => console.error('Error loading JSON:', error));
+    </script>
+</body>
+</html>
